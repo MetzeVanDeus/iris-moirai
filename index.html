@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>IRIS × MOIRAI</title>
+<meta name="description" content="Rediscover what you've created. A private gallery for AI-generated artwork that runs on your own PC.">
+<meta property="og:title" content="IRIS × MOIRAI">
+<meta property="og:description" content="Rediscover what you've created.">
+<meta property="og:image" content="https://metzevandeus.github.io/iris-moirai/social.jpg">
+<meta property="og:url" content="https://metzevandeus.github.io/iris-moirai/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face { font-family: DM; src: url(dmsans.woff); font-weight: 100 1000; font-display: block }
+* { box-sizing: border-box; margin: 0 }
+html { background: #000; color: #fff; font: 360 17px/1.5 DM, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+body { min-height: 100svh; display: grid; grid-template-rows: 1fr auto }
+main { display: grid; place-items: center }
+video { display: block; width: 100%; height: auto; max-height: calc(100svh - 176px); background: #000; outline: 0 }
+footer { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 30px 32px 34px }
+h1 { font-size: 26px; font-weight: 240; letter-spacing: .06em; margin-right: auto }
+p { color: #a4a4a4; flex: 0 0 100%; padding-right: max(0px, calc(100% - 78ch)) }
+a { color: #fff; text-decoration: none; border-bottom: 1px solid #555; padding-bottom: 2px }
+a:hover, a:focus-visible { border-color: #fff; outline: 0 }
+</style>
+<body>
+<main><video poster="poster.jpg" width="1920" height="1080" controls playsinline preload="metadata" aria-label="IRIS × MOIRAI, a film of 68 seconds. A wall of pictures answers to the words “rain at night”, a painting opens into hundreds of smaller ones, and one of them becomes the next. Music, no speech."><source src="film-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="film.mp4" type="video/mp4"></video></main>
+<footer>
+  <h1>IRIS × MOIRAI</h1>
+  <a href="https://github.com/MetzeVanDeus/iris-moirai/releases/latest">Download for Windows</a>
+  <a href="https://github.com/MetzeVanDeus/iris-moirai">Source</a>
+  <p>Rediscover what you've created. Apart from the titles and the iris that opens and closes it, everything that moves is the real interface, recorded frame by frame. Waiting is left out. The pictures were generated for this film with FLUX.2 [klein] 4B, and the music was synthesized for it.</p>
+</footer>
