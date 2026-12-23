@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+numpy
+pillow
+pillow-avif-plugin
+watchdog
+psutil
+piexif
+lxml

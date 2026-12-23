@@ -1,0 +1,3 @@
+# for the tests only: uv pip install -r setup/dev.txt
+pytest==9.2.0
+playwright
