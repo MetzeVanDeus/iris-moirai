@@ -1,0 +1,38 @@
+{
+  "_": "Visual vocabulary. Add a line to teach IRIS a tag: \"tag\": \"phrase describing what the picture shows\". Editing this file rescores images on the next start. 'max' limits how many tags a group may give one picture.",
+  "subject": {"max": 4, "tags": {
+    "person": "a picture of a person", "portrait": "a close portrait of a face", "woman": "a picture of a woman", "man": "a picture of a man", "old person": "an elderly person",
+    "child": "a picture of a child", "couple": "two people together", "crowd": "a crowd of many people", "dancer": "a dancer dancing", "musician": "a musician playing an instrument",
+    "knight": "a knight in armor", "samurai": "a samurai warrior", "astronaut": "an astronaut in a space suit", "diver": "a deep sea diver", "robot": "a robot", "mask": "a person wearing a mask",
+    "hands": "a close view of human hands", "silhouette": "a dark silhouette of a figure",
+    "cat": "a cat", "dog": "a dog", "fox": "a fox", "wolf": "a wolf", "bear": "a bear", "horse": "a horse", "deer": "a deer", "rabbit": "a rabbit", "hedgehog": "a hedgehog", "big cat": "a leopard, lion or tiger",
+    "bird": "a bird", "owl": "an owl", "crane": "a heron or crane bird", "fish": "fish", "koi": "koi carp fish", "whale": "a whale", "jellyfish": "a jellyfish", "turtle": "a sea turtle", "insect": "an insect", "butterfly": "a butterfly or moth", "bee": "bees",
+    "dragon": "a dragon", "creature": "a fantasy creature",
+    "flowers": "flowers", "sunflower": "sunflowers", "poppies": "red poppies", "lavender": "a lavender field", "tree": "a large tree", "bamboo": "bamboo", "mushroom": "mushrooms", "cactus": "a cactus", "leaves": "green leaves and plants", "bonsai": "a bonsai tree",
+    "fruit": "fruit", "lemon": "lemons", "food": "food on a table", "tea": "a cup of tea or a teapot", "bottle": "glass bottles", "vase": "a vase", "book": "books", "clock": "a clock or pocket watch", "machine": "a mechanical machine with gears", "typewriter": "a typewriter", "lantern": "glowing lanterns", "sculpture": "a sculpture or statue", "origami": "origami folded paper", "umbrella": "an umbrella", "violin": "a violin or cello",
+    "car": "a car", "motorcycle": "a motorcycle", "bicycle": "a bicycle", "train": "a train", "tram": "a tram", "boat": "a boat", "ship": "a large ship or ferry", "balloon": "hot air balloons", "spaceship": "a spaceship",
+    "moon": "a large moon in the sky", "stars": "a sky full of stars", "aurora": "the northern lights", "lightning": "lightning", "pattern": "a repeating ornamental pattern", "tiles": "decorative ceramic tiles"
+  }},
+  "setting": {"max": 3, "tags": {
+    "city": "a city", "street": "a city street", "alley": "a narrow alley", "skyline": "a skyline of tall buildings", "market": "a street market", "shop": "a small shop or cafe",
+    "interior": "an indoor room", "library": "a library full of bookshelves", "workshop": "a craftsman's workshop", "stage": "a theatre stage", "station": "a railway or metro station", "church": "the inside of a cathedral or church", "stairs": "a staircase", "ruins": "ancient ruins", "castle": "a castle", "lighthouse": "a lighthouse", "house": "a house or cabin", "bridge": "a bridge", "tower": "a tall tower", "mosque": "a mosque with minarets", "shrine": "a japanese shrine", "greenhouse": "a greenhouse with plants", "gas station": "a gas station or roadside diner", "arcade": "an arcade with game machines", "pool": "a swimming pool",
+    "forest": "a forest", "mountains": "mountains", "desert": "a sandy desert", "field": "an open field", "farmland": "farmland and terraces", "garden": "a garden", "canyon": "a rocky canyon", "volcano": "an erupting volcano", "cave": "a cave", "ice": "ice and glaciers",
+    "sea": "the sea", "coast": "a rocky coast", "lake": "a calm lake", "river": "a river", "underwater": "an underwater scene", "waterfall": "a waterfall", "island": "an island",
+    "snow": "a snowy landscape", "space": "outer space", "sky": "a dramatic sky with clouds"
+  }},
+  "light": {"max": 2, "tags": {
+    "night": "a night scene", "golden hour": "warm golden hour sunlight", "sunset": "a sunset", "dawn": "early dawn light", "blue hour": "blue twilight", "midday sun": "harsh midday sunlight", "overcast": "soft overcast light",
+    "neon": "glowing neon lights", "candlelight": "candle light and warm lamps", "god rays": "beams of light shining through", "backlit": "a backlit subject with rim light", "chiaroscuro": "dramatic dark painting with a single light source", "spotlight": "a single spotlight in darkness", "bioluminescent": "bioluminescent glow", "studio light": "clean studio lighting",
+    "fog": "fog and mist", "rain": "rain and wet ground", "storm": "a storm", "reflections": "reflections on water or wet ground", "smoke": "smoke or steam"
+  }},
+  "medium": {"max": 2, "tags": {
+    "photograph": "a photograph", "film photo": "a grainy analog film photograph", "black and white": "a black and white photograph", "macro": "a macro close-up photograph", "long exposure": "a long exposure photograph with motion blur", "sepia": "an old sepia photograph",
+    "oil painting": "an oil painting", "impressionism": "an impressionist painting with thick brush strokes", "pointillism": "a pointillist painting made of dots", "watercolor": "a watercolor painting", "gouache": "a gouache storybook illustration", "ink wash": "a sumi-e ink wash painting", "woodblock print": "a japanese woodblock print", "engraving": "an antique engraving", "botanical plate": "a vintage botanical illustration", "poster": "a graphic poster", "art deco": "an art deco design", "screen print": "a flat screen print with few colors", "bauhaus": "a bauhaus geometric composition", "anime": "an anime illustration", "comic": "a comic book illustration", "concept art": "epic digital concept art", "matte painting": "a surreal matte painting", "3d render": "a 3d render", "clay render": "a cute isometric clay render", "papercraft": "a papercraft scene of cut paper", "marbling": "marbled paper art", "ceramic": "painted ceramic", "line art": "a black line drawing", "pixel art": "pixel art"
+  }},
+  "composition": {"max": 2, "tags": {
+    "close-up": "a close-up view filling the frame", "wide shot": "a wide establishing shot", "aerial view": "an aerial view from above", "top-down": "seen directly from above", "low angle": "seen from a low angle looking up", "symmetrical": "a perfectly symmetrical composition", "negative space": "a minimal composition with lots of empty space", "lone figure": "one tiny figure in a vast space", "still life": "a still life arrangement of objects", "miniature": "a tilt-shift miniature scene", "vanishing point": "lines leading to a vanishing point", "cluttered": "a dense scene crowded with detail", "shallow focus": "a sharp subject with blurred bokeh background"
+  }},
+  "mood": {"max": 2, "tags": {
+    "serene": "a calm and peaceful scene", "melancholic": "a melancholic lonely scene", "cozy": "a cozy warm scene", "mysterious": "a mysterious scene", "ominous": "a dark ominous scene", "epic": "an epic awe-inspiring scene", "playful": "a playful whimsical scene", "nostalgic": "a nostalgic vintage scene", "dreamlike": "a surreal dreamlike scene", "festive": "a festive celebration", "futuristic": "a futuristic science fiction scene", "cyberpunk": "a cyberpunk city", "ancient": "an ancient historical scene", "elegant": "an elegant refined image"
+  }}
+}
