@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.log
+.venv/
+.python/
+.pytest_cache/
+/data/
+/iris.json
+/private/
+*.db
+*.db-shm
+*.db-wal
+.env
+/runtime/

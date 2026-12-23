@@ -597,7 +597,7 @@ class RulesFile(AdapterCase):
         warn.assert_called_once()
         message = warn.call_args.args[0] % warn.call_args.args[1:]
         self.assertIn(self.ENV, message)
-        self.assertIn(str(path), message)
+        self.assertIn(path.name, message)  # the message quotes the path with escaped backslashes on Windows
         self.assertIn("2 errors", message)
         self.assertIn("text_passtrough", message)
         self.assertIn("save_classes", message)
@@ -632,7 +632,7 @@ class RulesFile(AdapterCase):
         warn.assert_called_once()
         message = warn.call_args.args[0] % warn.call_args.args[1:]
         self.assertIn(self.ENV, message)
-        self.assertIn(str(path), message)
+        self.assertIn(path.name, message)  # the message quotes the path with escaped backslashes on Windows
         self.assertIs(rules, graphwalk.DEFAULT_RULES)
 
     def test_an_unexpected_error_while_loading_warns_and_the_defaults_apply(self):
@@ -642,7 +642,7 @@ class RulesFile(AdapterCase):
         info.assert_not_called()
         warn.assert_called_once()
         message = warn.call_args.args[0] % warn.call_args.args[1:]
-        self.assertIn(str(path), message)
+        self.assertIn(path.name, message)  # the message quotes the path with escaped backslashes on Windows
         self.assertIn("RuntimeError", message)
         self.assertIs(rules, graphwalk.DEFAULT_RULES)
 
