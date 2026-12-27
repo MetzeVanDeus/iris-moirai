@@ -25,7 +25,8 @@ for f in ("source", "engine", "query", "say"):
 (out / "js").mkdir()
 for f in ("site", "descent", "sound"):
     shutil.copy(here / "js" / f"{f}.js", out / "js" / f"{f}.js")
-shutil.copy(here / "site.css", out / "site.css")
+for f in ("site.css", "voices.mp3"):
+    shutil.copy(here / f, out / f)
 (out / ".nojekyll").write_text("")
 
 

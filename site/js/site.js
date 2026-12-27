@@ -41,6 +41,7 @@ function arrive(p) {
   here?.el.classList.remove('here'); if (here?.id === 'film' && !p) film.rest(); here = p; voice.textContent = p && HINT[p.id] || '';
   for (const a of $$('.helm .ch[href]')) a.classList.toggle('on', a.hash === '#' + p?.id);
   if (!p) return;
+  if (!view) sound?.follow(p.d, 0, 0);
   p.el.classList.add('here'); if (view) $$('[data-l]', p.say).forEach((e, i) => three(e, { dx: 30 - i * 4, delay: i * 70 })); light.wake(700);
   if (p.id === 'lights') lamps(true);
 }
@@ -88,7 +89,7 @@ function each(dt) {
   const k = Math.floor(d + .3); for (const n of [k, k + 1]) if (n < story.length && d > n - 1.25) fetchWorld(n);
   if (d > .25 && !engine && !lean && !each.asked) { each.asked = true; wakeEngine().catch(() => {}); }
   if (Math.abs(d - 2) < .12) { if (!view.lamp) lamps(true); } else if (view.lamp) lamps(false);
-  if (Math.abs(d - 2) < .2 && view.Lit) hush(); film.follow(d); sound?.follow(view, dt);
+  if (Math.abs(d - 2) < .2 && view.Lit) hush(); film.follow(d); sound?.follow(d, view.vd[1], dt);
   return busy;
 }
 function rested(busy) {
@@ -102,15 +103,16 @@ const free = (e) => !e.target.closest?.('a, button, input, label, video, .helm, 
 function lamps(on) {
   clearTimeout(lampTimer); if (!view || still()) return view && (view.lamp = null); if (!on) { view.lamp = null; return view.wake(); }
   const r = rect(2), cx = r.x + r.w / 2, cy = r.y + r.h / 2, m = Math.min(r.w, r.h);
-  if (mouse && performance.now() - lampAt < 1500) { view.lamp = [0, 1, 2].map(() => [mouse.x, mouse.y, m * .36]); lampTimer = setTimeout(() => { if (view.lamp) { view.lamp = [0, 1, 2].map(() => [mouse.x, mouse.y, Math.hypot(r.w, r.h) * 1.7]); view.wake(); } }, 1500); }
-  else { view.lamp = [[cx - m * .3, cy + m * .16, m * .46], [cx, cy - m * .22, m * .46], [cx + m * .3, cy + m * .16, m * .46]]; lampTimer = setTimeout(() => { if (view.lamp) { view.lamp = [0, 1, 2].map(() => [cx, cy, Math.hypot(r.w, r.h) * 1.7]); view.wake(); } }, 2200); }
+  if (mouse && performance.now() - lampAt < 1500) { view.lamp = [0, 1, 2].map(() => [mouse.x, mouse.y, m * .36]); lampTimer = setTimeout(() => { if (view.lamp) { view.lamp = [0, 1, 2].map(() => [mouse.x, mouse.y, Math.hypot(r.w, r.h) * 1.7]); view.wake(); sound?.merge(); } }, 1500); }
+  else { view.lamp = [[cx - m * .3, cy + m * .16, m * .46], [cx, cy - m * .22, m * .46], [cx + m * .3, cy + m * .16, m * .46]]; lampTimer = setTimeout(() => { if (view.lamp) { view.lamp = [0, 1, 2].map(() => [cx, cy, Math.hypot(r.w, r.h) * 1.7]); view.wake(); sound?.merge(); } }, 2200); }
   view.wake();
 }
+const side = (x) => x / innerWidth * 2 - 1;
 function hands() {
   addEventListener('pointermove', (e) => {
     if (room !== 'site') return; mouse = { x: e.clientX, y: e.clientY };
     if (here?.id === 'lights') { lampAt = performance.now(); lamps(true); }
-    if (e.pointerType === 'touch') return; const c = free(e) ? view.at(e.clientX, e.clientY) : null, key = c ? c.i * 1000 + c.j : -1; if (key !== hands.key) { hands.key = key; view.point(c); root.classList.toggle('aimed', !!c); }
+    if (e.pointerType === 'touch') return; const c = free(e) ? view.at(e.clientX, e.clientY) : null, key = c ? c.i * 1000 + c.j : -1; if (key !== hands.key) { hands.key = key; view.point(c); if (c) sound?.note(pics[c.slot].c, side(e.clientX)); root.classList.toggle('aimed', !!c); }
   }, { passive: true });
   addEventListener('pointerdown', (e) => { if (room === 'site' && !e.button && free(e)) view.wave(e.clientX, e.clientY); }, { passive: true });
   addEventListener('click', (e) => { if (room !== 'site' || e.button || !free(e) || String(getSelection())) return; const c = view.at(e.clientX, e.clientY); if (c) choose(c); else if (here?.id === 'film' && !film.v) film.start(); });
@@ -118,7 +120,7 @@ function hands() {
 }
 /** Fall into the picture you point at. From the last mosaics on, it opens in the app. */
 function choose(c) {
-  const k = view.level; view.point(null); if (k > 1 || c.slot === FILM || c.slot === story[k]) return enter(c.slot === FILM ? null : pics[c.slot].id);
+  const k = view.level; view.point(null); sound?.note(pics[c.slot].c, 0, true); if (k > 1 || c.slot === FILM || c.slot === story[k]) return enter(c.slot === FILM ? null : pics[c.slot].id);
   tell(k + 1, c.slot); view.aim(k, c.slot, false, [c.i, c.j]); fetchWorld(k + 1); go(k ? 'lights' : 'lost');
 }
 
@@ -134,14 +136,14 @@ async function ask(q) {
   // a witness speaks up for what it placed near the top
   const close = (id) => { const w = r.why[id] || {}, o = {}; if (w.words) o.words = 1; for (const k of ['image', 'prompt']) if (w[k] && w[k] <= 24) o[k] = 1; return o; }, W = new Map(all.map(id => [id, close(id)]));
   const ar = (p) => clamp(p.w / p.h, .62, 1.6); found.style.setProperty('--sum', ids.reduce((s, id) => s + ar(pics[slotOf.get(id)]), 0));
-  found.hidden = false; found.replaceChildren(...ids.map((id, i) => { const p = pics[slotOf.get(id)], w = W.get(id), by = Object.keys(w).map(k => WHO[k][0]).join(' and '); return h('button.coming', { type: 'button', title: by && `Found by ${by}`, 'aria-label': said(slotOf.get(id)), style: { '--rim': rim(w), '--wait': i * 45 + 'ms', '--ar': ar(p) }, onclick: () => fall(slotOf.get(id)) }, h('img', { src: thumb(id, 's'), alt: '' })); }));
+  found.hidden = false; found.replaceChildren(...ids.map((id, i) => { const p = pics[slotOf.get(id)], w = W.get(id), by = Object.keys(w).map(k => WHO[k][0]).join(' and '); return h('button.coming', { type: 'button', title: by && `Found by ${by}`, 'aria-label': said(slotOf.get(id)), style: { '--rim': rim(w), '--wait': i * 45 + 'ms', '--ar': ar(p) }, onpointerenter: (e) => e.pointerType !== 'touch' && sound?.note(p.c, side(e.clientX)), onclick: () => { sound?.note(p.c, 0, true); fall(slotOf.get(id)); } }, h('img', { src: thumb(id, 's'), alt: '' })); }));
   const top = W.get(ids[0]), by = Object.keys(WHO).filter(k => top[k]).map(k => WHO[k][0]); heard.textContent = by.length === 3 ? 'All three witnesses agree on the first one. Its light is white.' : by.length ? `The first was recognised by ${by.join(' and ')}.` : 'Nobody is certain. These come closest.';
-  view?.hear(new Map([...W].map(([id, w]) => [slotOf.get(id), [w.words || 0, w.image || 0, w.prompt || 0]]))); if (view && story[2] !== slotOf.get(ids[0])) { tell(2, slotOf.get(ids[0])); view.aim(1, story[2]); fetchWorld(2); }
+  sound?.found(top, ids.length); view?.hear(new Map([...W].map(([id, w]) => [slotOf.get(id), [w.words || 0, w.image || 0, w.prompt || 0]]))); if (view && story[2] !== slotOf.get(ids[0])) { tell(2, slotOf.get(ids[0])); view.aim(1, story[2]); fetchWorld(2); }
   measure(); light.wake(600);
 }
 function hush() { asked++; found.hidden = true; found.replaceChildren(); heard.innerHTML = asIs; view?.hear(null); measure(); }
 function fall(slot) { if (!view) return enter(pics[slot].id); if (story[2] !== slot) { tell(2, slot); view.aim(1, slot); } fetchWorld(2); go('lights'); }
-field.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(() => ask(field.value), 160); }); field.addEventListener('focus', () => wakeEngine().catch(() => {}), { once: true });
+field.addEventListener('input', () => { sound?.key(); clearTimeout(typing); typing = setTimeout(() => ask(field.value), 160); }); field.addEventListener('focus', () => wakeEngine().catch(() => {}), { once: true });
 $('.question').addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(typing); ask(field.value); });
 for (const b of $$('.tries button')) b.onclick = () => { field.value = b.textContent; ask(field.value); };
 
@@ -153,7 +155,7 @@ const film = {
     if (!this.v) {
       const v = this.v = h('video', { src: small() || lean ? 'film-720.mp4' : 'film.mp4', playsInline: true, poster: 'poster.webp', 'aria-label': 'The film: a wall of pictures answers to the words “rain at night”, a painting opens into hundreds of smaller ones, and one of them becomes the next.' }); this.place(); $('.shot', this.el).append(v);
       const paint = () => { this.bar.style.setProperty('--k', v.currentTime / (v.duration || 68)); this.bar.style.setProperty('--l', v.buffered.length ? v.buffered.end(v.buffered.length - 1) / (v.duration || 68) : 0); this.out.textContent = `${v.currentTime / 60 | 0}:${String(v.currentTime % 60 | 0).padStart(2, '0')}`; if (document.activeElement !== this.bar || !this.held) this.bar.value = v.currentTime; light.wake(); };
-      v.ontimeupdate = v.onprogress = paint; v.onplay = v.onpause = v.onended = () => { this.play.textContent = v.paused ? v.ended ? 'Again' : 'Play' : 'Pause'; sound?.duck(!v.paused); }; v.onclick = () => this.toggle(); v.onerror = () => { heardFilm.textContent = 'The film could not be loaded.'; heardFilm.hidden = false; this.el.classList.remove('playing'); };
+      v.ontimeupdate = v.onprogress = paint; v.onplay = v.onpause = v.onended = () => { this.play.textContent = v.paused ? v.ended ? 'Again' : 'Play' : 'Pause'; sound?.quiet('film', !v.paused); }; v.onclick = () => this.toggle(); v.onerror = () => { heardFilm.textContent = 'The film could not be loaded.'; heardFilm.hidden = false; this.el.classList.remove('playing'); };
       for (const n of ['.time', 'output', '.mute', '.wide']) $('.reel ' + n).hidden = false; this.el.classList.add('playing');
     }
     this.v.play().catch(() => {});
@@ -175,7 +177,7 @@ const block = h('i.menu', { hidden: true });                                    
 const isApp = () => location.hash.startsWith('#/');
 function setRoom(r) {
   if (room === 'site' && r !== 'site') back = scrollY; else if (room === 'app' && r !== 'app') appY = scrollY;
-  room = r; root.classList.toggle('site', r === 'site'); root.classList.toggle('app', r === 'app'); if (r === 'app') { block.remove(); film.rest(); sound?.quiet(true); } else { document.body.append(block); sound?.quiet(false); }
+  room = r; root.classList.toggle('site', r === 'site'); root.classList.toggle('app', r === 'app'); if (r === 'app') { block.remove(); film.rest(); sound?.quiet('app', true); } else { document.body.append(block); sound?.quiet('app', false); }
   document.title = r === 'app' ? 'IRIS × MOIRAI, demonstration' : title;
 }
 async function boot() {
@@ -186,7 +188,7 @@ async function boot() {
 }
 /** The pictures you see are the pictures you get: each tile of the wall comes out of the place where it just was. */
 async function enter(open = null) {
-  if (between || room !== 'site') return; between = true; hands.key = -1;
+  if (between || room !== 'site') return; between = true; hands.key = -1; sound?.enter();
   const cells = view && !still() ? view.cells() : [], s = { page: 'wall', q: '', mode: 'all', refs: [], blend: .5, sources: null, sort: 'new', seed: 0, trail: [], open: null, tag: null };
   setRoom('app'); const again = !!app; history.pushState({ s, k: Date.now(), d: 0 }, '', '#/'); scrollTo(0, 0);
   try { await boot(); if (again) dispatchEvent(new PopStateEvent('popstate', { state: history.state })); } catch (e) { console.error(e); between = false; setRoom('site'); history.replaceState(null, '', './'); heard.textContent = 'IRIS could not be loaded. Try again.'; return; }
@@ -227,7 +229,12 @@ document.addEventListener('focusin', (e) => { const s = e.target.closest?.('sect
 // ---- sound, only if asked ------------------------------------------------------------------------------------------------------------------------------------------
 
 let sound = null; const bSound = $('.sound');
-bSound.onclick = async () => { sound ||= new (await import('./sound.js')).Sound(); const on = sound.toggle(); bSound.setAttribute('aria-pressed', on); bSound.classList.toggle('on', on); view?.wake(); };
+const shown = (on) => { bSound.setAttribute('aria-pressed', on); bSound.classList.toggle('on', on); };
+bSound.onclick = async () => {
+  shown(bSound.getAttribute('aria-pressed') !== 'true');
+  try { if (!sound) { const { Sound } = await import('./sound.js'); sound ||= new Sound(); } sound.follow(view ? view.d[1] : here?.d || 0, 0, 0); await sound.toggle(); } catch (e) { console.warn('No sound.', e); sound = null; shown(false); return; }
+  shown(sound.on); view?.wake();
+};
 
 // ---- begin ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -251,5 +258,5 @@ if (room === 'app') { canvas.classList.add('off'); boot(); } else {
 addEventListener('scroll', scrolled, { passive: true }); addEventListener('resize', () => { measure(); film.place(); view?.wake(); }); document.fonts?.ready.then(measure);
 new ResizeObserver(() => measure()).observe($('#remember .say'));
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', measure);
-document.addEventListener('visibilitychange', () => { if (document.hidden) film.rest(); else view?.wake(); });
-if (location.search.includes('test')) window.site = { get view() { return view; }, get app() { return app; }, get room() { return room; }, get sound() { return sound; }, enter, leave, go, ask, places, light, rect, story };
+document.addEventListener('visibilitychange', () => { sound?.quiet('hidden', document.hidden); if (document.hidden) film.rest(); else view?.wake(); });
+if (location.search.includes('test')) window.site = { get view() { return view; }, get app() { return app; }, get room() { return room; }, get sound() { return sound; }, set sound(s) { sound = s; }, enter, leave, go, ask, places, light, rect, story };

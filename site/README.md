@@ -29,7 +29,7 @@ Any picture in a mosaic can be chosen. Before the lights it becomes the next wor
 |---|---|
 | `js/descent.js` | The camera and its shader, grown out of `web/js/inside.js` |
 | `js/site.js` | Places, words, search, film, and the way into the app and back |
-| `js/sound.js` | Three voices. Loaded when someone turns sound on |
+| `js/sound.js`, `voices.mp3` | The film's score, taken apart: a chord for each place, three notes for the three lights, a note for each picture. Loaded when someone turns sound on. `tools/voices.py` renders the instruments |
 | `js/source.js` | Takes the place of `web/js/source.js`: the app's questions, answered in the page |
 | `js/engine.js`, `js/query.js` | `iris/search.py`, `enrich.py`, `collect.py` and `query.py` in JavaScript |
 | `js/say.js` | A text model of 2.4 million weights |
