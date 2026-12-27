@@ -1,33 +1,140 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="site">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>IRIS × MOIRAI</title>
-<meta name="description" content="Rediscover what you've created. A private gallery for AI-generated artwork that runs on your own PC.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>IRIS, a gallery for the AI pictures on your own computer</title>
+<meta name="description" content="IRIS finds your AI-generated pictures by what they show, what you wrote and how they were made. It runs on your own PC and changes none of your files. Try the real thing here, with 280 pictures.">
+<link rel="canonical" href="https://metzevandeus.github.io/iris-moirai/">
+<meta property="og:type" content="website">
 <meta property="og:title" content="IRIS × MOIRAI">
-<meta property="og:description" content="Rediscover what you've created.">
+<meta property="og:description" content="A gallery for the AI pictures on your own computer.">
 <meta property="og:image" content="https://metzevandeus.github.io/iris-moirai/social.jpg">
 <meta property="og:url" content="https://metzevandeus.github.io/iris-moirai/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.svg">
-<style>
-@font-face { font-family: DM; src: url(dmsans.woff); font-weight: 100 1000; font-display: block }
-* { box-sizing: border-box; margin: 0 }
-html { background: #000; color: #fff; font: 360 17px/1.5 DM, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
-body { min-height: 100svh; display: grid; grid-template-rows: 1fr auto }
-main { display: grid; place-items: center }
-video { display: block; width: 100%; height: auto; max-height: calc(100svh - 176px); background: #000; outline: 0 }
-footer { display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; padding: 30px 32px 34px }
-h1 { font-size: 26px; font-weight: 240; letter-spacing: .06em; margin-right: auto }
-p { color: #a4a4a4; flex: 0 0 100%; padding-right: max(0px, calc(100% - 78ch)) }
-a { color: #fff; text-decoration: none; border-bottom: 1px solid #555; padding-bottom: 2px }
-a:hover, a:focus-visible { border-color: #fff; outline: 0 }
-</style>
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<link rel="preload" href="app/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="app/style.css">
+<link rel="stylesheet" href="site.css">
+<link rel="modulepreload" href="js/site.js">
+<link rel="modulepreload" href="js/descent.js">
+<link rel="modulepreload" href="app/js/light.js">
+<link rel="modulepreload" href="app/js/util.js">
+<link rel="modulepreload" href="app/js/source.js">
+<link rel="modulepreload" href="app/js/engine.js">
+<link rel="modulepreload" href="app/js/query.js">
+<link rel="modulepreload" href="app/js/say.js">
+<link rel="preload" href="demo/atlas-0.webp" as="image">
+<script>if (location.hash.startsWith('#/')) document.documentElement.className = 'app'</script>
+</head>
 <body>
-<main><video poster="poster.jpg" width="1920" height="1080" controls playsinline preload="metadata" aria-label="IRIS × MOIRAI, a film of 68 seconds. A wall of pictures answers to the words “rain at night”, a painting opens into hundreds of smaller ones, and one of them becomes the next. Music, no speech."><source src="film-720.mp4" type="video/mp4" media="(max-width: 800px)"><source src="film.mp4" type="video/mp4"></video></main>
-<footer>
-  <h1>IRIS × MOIRAI</h1>
-  <a href="https://github.com/MetzeVanDeus/iris-moirai/releases/latest">Download for Windows</a>
-  <a href="https://github.com/MetzeVanDeus/iris-moirai">Source</a>
-  <p>Rediscover what you've created. Apart from the titles and the iris that opens and closes it, everything that moves is the real interface, recorded frame by frame. Waiting is left out. The pictures were generated for this film with FLUX.2 [klein] 4B, and the music was synthesized for it.</p>
-</footer>
+<canvas id="descent" aria-hidden="true"></canvas>
+
+<div id="site">
+<a class="skip" href="https://github.com/MetzeVanDeus/iris-moirai/releases/download/v0.9.0/iris-moirai-0.9.0-windows.zip">Download IRIS for Windows</a>
+<main>
+
+<section id="top" data-d="0" data-stay=".25" data-leg="1.5">
+  <div class="scene center">
+    <figure class="shot whole" data-w="0"><img src="demo/m/213.webp" alt="The iris of an eye, amber, green and blue. Seen closely, it is made of hundreds of small pictures." width="1024" height="1024" loading="lazy"></figure>
+    <div class="say">
+      <h1 data-l>IRIS</h1>
+      <p class="lede" data-l>A gallery for the AI pictures on your own computer.</p>
+      <p class="acts band" data-l><a href="https://github.com/MetzeVanDeus/iris-moirai/releases/download/v0.9.0/iris-moirai-0.9.0-windows.zip">Download</a><a href="#/" data-enter>Open it here</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="lost" data-d="1" data-stay=".4" data-leg="1.15">
+  <div class="scene beside">
+    <figure class="shot" data-w="1"><img src="demo/m/51.webp" alt="rainy night street, wet cobblestones, one red tram, amber street lamps, deep blue shadows, cinematic film still" loading="lazy"></figure>
+    <div class="say">
+      <h2 data-l>You make one you love. Then four hundred more.</h2>
+      <p data-l>IRIS is for people who generate pictures with ComfyUI, A1111, Forge and the like, and have more of them than they can remember. It opens your folders where they are, straight into the pictures, and changes nothing in them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="remember" data-d="1.45" data-stay=".6" data-leg="1.2">
+  <div class="scene center">
+    <div class="say hole" data-hole>
+      <h2 data-l>You still remember something&nbsp;about&nbsp;it.</h2>
+      <form class="question band" role="search" data-l><input type="text" id="q" name="q" aria-label="Describe a picture" placeholder="Describe it" autocomplete="off" spellcheck="false" enterkeyhint="search"></form>
+      <p class="tries band" data-l><button type="button">a red umbrella</button><button type="button">something lonely by the sea</button><button type="button">cut out of paper</button><button type="button">rain at night</button></p>
+      <div class="found" role="group" aria-label="What was found" hidden></div>
+      <p class="aside" data-l><span id="heard" role="status">Three witnesses answer: <b class="r">your words</b>, <b class="g">the picture itself</b> and <b class="b">what its prompt meant</b>. Where they agree, the light is white.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="lights" data-d="2" data-stay=".7" data-leg="1.7">
+  <div class="scene under">
+    <figure class="shot" data-w="2"><img src="demo/m/275.webp" alt="thousands of fine silk threads in red, green and blue converging into one white rope, black background, studio macro" loading="lazy"></figure>
+    <div class="say">
+      <h2 data-l>Three lights draw everything.</h2>
+      <p data-l><b class="b">Blue is coming.</b> It arrives first, and shows you where you are going.</p>
+      <p data-l><b class="g">Green is now.</b> It is exactly where your hand is.</p>
+      <p data-l><b class="r">Red is remembered.</b> It leaves last. Where all three agree, a picture has its own colours.</p>
+    </div>
+  </div>
+</section>
+
+<section id="film" data-d="3" data-stay=".6" data-leg="1.1">
+  <div class="scene film">
+    <figure class="shot" data-w="3"><img src="poster.webp" alt="A frame of the film: a wall of pictures in the dark." width="1920" height="1080" loading="lazy"></figure>
+    <div class="say reel band">
+      <h2 data-l class="small">The film</h2>
+      <button type="button" class="play" data-l>Play</button>
+      <label class="time" hidden><input type="range" min="0" max="68" step=".05" value="0" aria-label="Position in the film"></label>
+      <output hidden>0:00</output>
+      <button type="button" class="mute" hidden>Mute</button>
+      <button type="button" class="wide" hidden>Fullscreen</button>
+      <span class="len" data-l>68 seconds, with music</span>
+    </div>
+  </div>
+</section>
+
+<section id="iris" data-d="3.5" data-stay=".6" data-leg="1.25">
+  <div class="scene center">
+    <div class="say hole" data-hole>
+      <h2 data-l>This is not a recording.</h2>
+      <p data-l>These are 280 pictures, and behind them is the real IRIS. Search them, go inside one, compare, keep. It all happens in your browser and nothing you do is sent anywhere.</p>
+      <p class="acts huge band" data-l><a href="#/" data-enter>Step inside</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="download" data-d="4" data-stay=".2" data-leg=".45">
+  <div class="scene center">
+    <figure class="shot whole" data-w="4"><img src="demo/m/213.webp" alt="The same eye again." width="1024" height="1024" loading="lazy"></figure>
+    <div class="say">
+      <h2 data-l>Now with yours.</h2>
+      <p class="acts huge band" data-l><a href="https://github.com/MetzeVanDeus/iris-moirai/releases/download/v0.9.0/iris-moirai-0.9.0-windows.zip">Download for Windows</a></p>
+      <p data-l>Free and open source. No account, no cloud, no telemetry: your pictures are read where they are and stay there.</p>
+      <p class="acts band" data-l><a href="https://github.com/MetzeVanDeus/iris-moirai/blob/main/docs/install.md">Installing</a><a href="https://github.com/MetzeVanDeus/iris-moirai/blob/main/docs/privacy.md">Privacy</a><a href="https://github.com/MetzeVanDeus/iris-moirai">Source</a><a href="https://github.com/MetzeVanDeus/iris-moirai/blob/main/docs/moirai.md">The three lights</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="helm band" aria-label="IRIS">
+  <a class="brand" href="#top">IRIS</a><i class="home" aria-hidden="true"></i>
+  <span class="voice" aria-hidden="true"></span>
+  <a class="ch" href="#remember">Remember</a><a class="ch" href="#lights">Lights</a><a class="ch" href="#film">Film</a>
+  <button type="button" class="ch sound" aria-pressed="false">Sound</button>
+  <a href="#/" data-enter>Open IRIS</a><a class="get" href="https://github.com/MetzeVanDeus/iris-moirai/releases/download/v0.9.0/iris-moirai-0.9.0-windows.zip">Download</a>
+</nav>
+</div>
+
+<div id="trail" class="trail" hidden></div>
+<main id="wall" class="wall" aria-label="Pictures"></main>
+<div id="empty" class="empty" hidden></div>
+<main id="page" class="page" hidden></main>
+<div id="picks" class="shotks" hidden></div>
+<noscript><style>#descent{display:none}</style></noscript>
+<script type="application/json" id="first">{"eye":212,"p1":50,"p2":274,"film":"#4d5e60","tiny":"data:image/webp;base64,UklGRroFAABXRUJQVlA4IK4FAAAwGQCdASpIAEgAPpk8l0gloyIhL1v86LATCWwAyA/Uy0pv5/j0O7b3nqfRf/qt9z3m3/MUCDmpgmYS7RtkhavY/dSnv3yzPhlUAP5X/cPRdzuPW/sHbqqmpEmdBLSxzOusW7TuSFIQjitHBTf+BFXojwb7VRfzrggrhR/nHjrDXKBjv6H/H4rvVtuKQjwfe2DzXi0R2I3Vwh11J3aoyXLzXgFuEbhHsNlI83aDb8alJBerF4trJVg86ANChFzqJPpMfRUn4bNd1H3up7ha857paAAA/v71okMwg+KkY+i2EKyChPk+uDURoCiXPiHMFrcV1dfr+JeYHm+79Yb6jd38boD1/qY9OANhNvIRz9VQYSf/78Nv+8Cc6xh6L0LPmN9YIxaSAtpxpoWkIRUKPWjpfoL7zTxF6GL7xtFNBDeLdgasu1zpVXtU3VHgaKAvm/xM6hMMqcMeeXJ7WaHSO/iEFnn69iA4rAtutlI9VjMyawWI9pOT/X69RPoPuutXXJlhDbibB83OGHdQsFkibq6iSj9699twsnVs8xhskqeuVv+9asrSakRmfEqJFkMfG9n2004O/JvFYs6hvkU9jpnX0VVMqbeaT/0kxFWgRtIjwuV0Qb4KgeXI96GZ+lSByTxaeKETgcBMZRw3Oqo8f+pbLRUwH2VbH99St38NZqZLx8bXYbYFFjFCI9ZJlUmBF9K6HT4M0xgGq3uyu4n+wv4WgmIK4c25Ie/P2hQ1iX6VoUCzRkE9XUOSky//nEgw3Vs0MLTf2Pt1C6yWvOiJ8sn6f8QgVAkTy7MVx/gtcnHf301OGmjUgll3OMaPhiO51Pn/AC68bwe/GMYVjB9YtUTr7gkfEfc8rHNXAS7TKHtjNS2cUgit8fj6COD3c1Fuz2Ix1yPFahJC4H1yfWZIFoYRpMmI3EuN7JpVlLpS+8pQF4p/4rYQwLLeWA6jGwlmSwrIHpEm0ltiPzKwjh+hFa/WLFqA6drnHNcICVcu0uErBkCi1xKeaZPIneen/b732S3xCc9WTdUsh5MSlBmlQzY696NCrWqFoU6qCEOPsU5YuxNv5micaMQUDBOucO06S8ZrkjCP0P2Q72HD71gAj1So4B9TH4pBRPsp0jWHWbwwLVN7B0vS4+8veJkeESUtim7nqwkpnyCUAlp5eeY7cHOtvcpScPz3SMuq0OCnVZYa0/CeQsIyyb2rzTsS7Es/eba41STgraZsz13VC6qPuKcmioyAM4pBqy90Iok526/z53Mq65mWCRqD+ChUDHmRcpLtJqOZJFqnFHIb1vySfzrAyuGo0IS0nQGp+VYz3qhszTDybV36aIT+2AEbWdlqG6OTLo+PtFtr9XJNYyP/kjYy+pz7nHQJ+himDWRz7g9rmBTsz4FMbHlGAZv9cV0iroms1I4nssDeaIjaaI05L072E+MNvzCRuvQ9HhVGUBB6mFQZaqKsAeYbGFZRXL9Qyxgvt+VDybpHO+DlQZu1VouOAb7bOoRbSoRXmHQyabPdbEOwx8XTA3ZFiHkPH95F/8nBl+RGc9MLsURYJxU+jM1qm4UapMqulDcQXUd1v23X8cn6gOih3UuE5jXYL+DKD4YxOKR7gG+mMsIxHuuYWGo91VZFJZvsxZjLHTKvtyIqRZ5BlFjA7FjzTfeVU+LVPT20IiKQqTMeyvLBABwYZT/poPhNoWnBtwtohFirY6L916pWkbDuIyUE3y3NxROhUkEZd8onG8y/ULkdWm4sB0H27B0jzH0Dj9hYZopAsXUlXzNkOq+FbJOMp9YEsISQasFW3UeQW8m8NWUqZMtT/8Kuj1cdZCdLC8Ya4JOArVaPxgzkHpHcyABXrgxszJnLh9nqGWQHp59HFvQWabb89Sfb4dUqvoEvCUBLFR0JgDr3vciz7SzG9lDzcTPOeq5HVH9J4x2Q4FGbeUnNEAAAAA==","pics":[[1,1728,1152,"#f7f0e5"],[2,2688,1536,"#f0eceb"],[3,2688,1536,"#f0ecea"],[4,1152,1728,"#8d94a3"],[5,1152,1728,"#767c8a"],[6,1440,1440,"#e58b60"],[7,1440,1440,"#e3815e"],[8,1440,1440,"#be987f"],[9,1440,1440,"#c88e6e"],[10,1152,1728,"#f6f5ee"],[11,1440,1440,"#f8f8f9"],[12,1152,1728,"#81adab"],[13,1728,1152,"#304c74"],[14,1728,1152,"#51678b"],[15,1152,1728,"#f9c5cf"],[16,800,1424,"#0d0e10"],[17,1376,912,"#16181e"],[18,1728,1152,"#deb389"],[19,1728,1152,"#efc497"],[20,1728,1152,"#c1cbd2"],[21,1440,1440,"#e9ede3"],[22,1152,1728,"#0a0c0b"],[23,1152,1728,"#52453b"],[24,1152,1728,"#544232"],[25,1152,1728,"#959065"],[26,1136,1136,"#4e5b31"],[27,1136,1136,"#13490a"],[28,1136,1136,"#5c6829"],[29,1136,1136,"#31581b"],[30,1136,1136,"#070708"],[31,1136,1136,"#1a1915"],[32,1136,1136,"#415627"],[33,912,1376,"#f8f0de"],[34,1152,1728,"#161717"],[35,1728,1152,"#5f5e5a"],[36,1152,1728,"#ebc89c"],[37,1728,1152,"#c0ad86"],[38,1728,1152,"#654d29"],[39,1728,1152,"#3f332a"],[40,1728,1152,"#3c2f1a"],[41,1440,1440,"#e18124"],[42,1440,1440,"#c06222"],[43,1440,1440,"#81272c"],[44,1152,1728,"#396284"],[45,1920,1088,"#5a809d"],[46,1152,1728,"#233149"],[47,1728,1152,"#314e5d"],[48,1728,1152,"#497e9f"],[49,1728,1152,"#395f73"],[50,1440,1440,"#c02980"],[51,1376,912,"#143951"],[52,1376,912,"#0c354d"],[53,1376,912,"#0b6393"],[54,2688,1536,"#836a48"],[55,2688,1536,"#2f5368"],[56,2688,1536,"#446d88"],[57,1728,1152,"#1f4847"],[58,1728,1152,"#d19352"],[59,1920,1088,"#131718"],[60,2688,1536,"#282d31"],[61,2688,1536,"#283035"],[62,2688,1536,"#141719"],[63,912,1376,"#345a93"],[64,1376,912,"#3f75ad"],[65,912,1376,"#537aab"],[66,1376,912,"#153d6f"],[67,912,1376,"#557fa1"],[68,1136,1136,"#3a5e93"],[69,1504,864,"#cc6466"],[70,1136,1136,"#465688"],[71,912,1376,"#d24f65"],[72,1504,864,"#3b537f"],[73,912,1376,"#4d6f91"],[74,1376,912,"#1c4f97"],[75,912,1376,"#426a9b"],[76,1152,1728,"#8c745a"],[77,1152,1728,"#372d1e"],[78,1152,1728,"#291e15"],[79,1152,1728,"#ab8c79"],[80,1376,912,"#b8b9ba"],[81,1376,912,"#d6303c"],[82,1376,912,"#39302b"],[83,912,1376,"#1b3c5b"],[84,1504,864,"#cfd1d3"],[85,912,1376,"#8babb9"],[86,912,1376,"#968866"],[87,1152,1728,"#e6ae37"],[88,1152,1728,"#1b4e82"],[89,1152,1728,"#3d5e8f"],[90,1376,912,"#975124"],[91,1728,1152,"#cb8d69"],[92,1728,1152,"#3d4d61"],[93,1728,1152,"#134481"],[94,1728,1152,"#c49d3a"],[95,2688,1536,"#448dc5"],[96,2688,1536,"#5c90c1"],[97,2688,1536,"#649ec9"],[98,1728,1152,"#5b93c3"],[99,1728,1152,"#3f8dc2"],[100,1440,1440,"#8986be"],[101,1440,1440,"#8086b1"],[102,1376,912,"#7b9699"],[103,1920,1088,"#416599"],[104,1440,1440,"#131416"],[105,1728,1152,"#508fb9"],[106,1728,1152,"#4799bc"],[107,2240,960,"#6494a6"],[108,1152,1728,"#8cb0c4"],[109,1152,1728,"#000000"],[110,1440,1440,"#0a190f"],[111,1440,1440,"#0e2518"],[112,912,1376,"#1b729f"],[113,912,1376,"#07548a"],[114,912,1376,"#067da5"],[115,1152,1728,"#212930"],[116,2688,1536,"#177374"],[117,2688,1536,"#0c5a5a"],[118,2688,1536,"#1c6364"],[119,1920,1088,"#105166"],[120,1152,1728,"#5db4ad"],[121,1728,1152,"#0b6961"],[122,1728,1152,"#10585d"],[123,1920,1088,"#0b4876"],[124,912,1376,"#0d3d57"],[125,1376,912,"#093471"],[126,912,1376,"#073056"],[127,1504,864,"#062c52"],[128,912,1376,"#002446"],[129,912,1376,"#093f64"],[130,1920,1088,"#325c54"],[131,2688,1536,"#437586"],[132,2688,1536,"#2c3a51"],[133,1152,1728,"#582c2c"],[134,1920,1088,"#fdbc6b"],[135,1920,1088,"#8b4428"],[136,1920,1088,"#1c446d"],[137,1920,1088,"#2f6798"],[138,1152,1728,"#4477af"],[139,1504,864,"#0448a3"],[140,1504,864,"#3059a8"],[141,1504,864,"#17509f"],[142,1728,1152,"#1d557f"],[143,2240,960,"#eeeee9"],[144,2240,960,"#efeeea"],[145,2240,960,"#f0ccb6"],[146,1920,1088,"#727136"],[147,1728,1152,"#a099cd"],[148,1920,1088,"#e0e0e1"],[149,1152,1728,"#020202"],[150,1152,1728,"#020203"],[151,1440,1440,"#a5a6a7"],[152,1728,1152,"#dcdddd"],[153,1152,1728,"#0e0e0f"],[154,1152,1728,"#121212"],[155,2240,960,"#eeeeef"],[156,1728,1152,"#121213"],[157,1728,736,"#dab88f"],[158,1136,1136,"#d4d9cf"],[159,1136,1136,"#000000"],[160,1728,1152,"#16b0a9"],[161,1440,1440,"#3c3333"],[162,1728,1152,"#2c2f3e"],[163,1152,1728,"#1babb1"],[164,1440,1440,"#272e36"],[165,1440,1440,"#070cb2"],[166,912,1376,"#d61c7c"],[167,1376,912,"#326b16"],[168,1440,1440,"#d5ad69"],[169,1136,1136,"#766135"],[170,1920,1088,"#120f09"],[171,1440,1440,"#b58328"],[172,1728,1152,"#615844"],[173,1728,1152,"#6e6f61"],[174,1152,1728,"#4c8aa1"],[175,2688,1536,"#0f0d09"],[176,2688,1536,"#30251c"],[177,1728,1152,"#542323"],[178,1152,1728,"#63563c"],[179,1376,912,"#de9d92"],[180,1376,912,"#f7f8f4"],[181,1136,1136,"#e6e4e2"],[182,1504,864,"#f6f6f1"],[183,1136,1136,"#f1f2ed"],[184,912,1376,"#fbfaf1"],[185,912,1376,"#f5f5f0"],[186,1152,1728,"#8d7549"],[187,1728,1152,"#b48c5c"],[188,1728,1152,"#c4b09b"],[189,1152,1728,"#b89060"],[190,1920,1088,"#432c5e"],[191,1728,1152,"#e8ba97"],[192,1920,1088,"#967d30"],[193,1136,1136,"#dea621"],[194,912,1376,"#a7a24b"],[195,1376,912,"#b32c0e"],[196,800,1424,"#b87c0c"],[197,1136,1136,"#8b3811"],[198,912,1376,"#0748b2"],[199,1136,1136,"#be5c2a"],[200,912,1376,"#ca3112"],[201,912,1376,"#c50c71"],[202,1152,1728,"#997b4a"],[203,1728,736,"#e68848"],[204,1152,1728,"#e4e1d6"],[205,1920,1088,"#c46f55"],[206,1920,1088,"#d97d5c"],[207,1728,1152,"#3365a7"],[208,2688,1536,"#ad5b4f"],[209,1920,1088,"#7c8896"],[210,1152,1728,"#f8add0"],[211,1504,864,"#f2c09e"],[212,1296,1296,"#7e5122"],[213,1296,1296,"#a0641a"],[214,1296,1296,"#4f6070"],[215,1296,1296,"#92522f"],[216,1296,1296,"#845d3a"],[217,1296,1296,"#8e4e2c"],[218,1616,912,"#000000"],[219,912,1376,"#9ea1b2"],[220,912,1376,"#e3b18d"],[221,912,1376,"#90a3b7"],[222,1376,912,"#000000"],[223,1136,1136,"#9cb2ae"],[224,912,1376,"#000000"],[225,1728,1152,"#785953"],[226,1440,1440,"#beab8c"],[227,1440,1440,"#aa9172"],[228,1152,1728,"#f5efe1"],[229,1152,1728,"#8a9e50"],[230,1152,1728,"#fcfdf3"],[231,1152,1728,"#fbfcf8"],[232,1152,1728,"#fbfaf5"],[233,1920,1088,"#43582f"],[234,1920,1088,"#1d2c11"],[235,1440,1440,"#bb9e7a"],[236,2688,1536,"#b4a68a"],[237,2688,1536,"#806c56"],[238,1152,1728,"#e64843"],[239,1152,1728,"#e9574b"],[240,1152,1728,"#ebe3d1"],[241,1152,1728,"#f1ecda"],[242,1728,1152,"#6d4a29"],[243,1152,1728,"#3a3a3b"],[244,1152,1728,"#141415"],[245,1152,1728,"#161617"],[246,1728,1152,"#6993c7"],[247,1728,1152,"#6294cd"],[248,1920,1088,"#4b6585"],[249,1440,1440,"#b68376"],[250,1152,1728,"#3c2313"],[251,1440,1440,"#536587"],[252,1152,1728,"#a3a3a4"],[253,1152,1728,"#122241"],[254,1152,1728,"#122338"],[255,1152,1728,"#f4d597"],[256,1152,1728,"#f0d092"],[257,1440,1440,"#dc182a"],[258,1440,1440,"#cb5849"],[259,1152,1728,"#000000"],[260,1920,1088,"#aebdce"],[261,1440,1440,"#a9212e"],[262,1440,1440,"#ef6061"],[263,1152,1728,"#561b29"],[264,1440,1440,"#dac690"],[265,1152,1728,"#fefefe"],[266,1728,1152,"#030303"],[267,1440,1440,"#d5be6b"],[268,1440,1440,"#293e71"],[269,1728,1152,"#1f4e91"],[270,1728,1152,"#2a59a1"],[271,1728,1152,"#435269"],[272,1728,1152,"#000000"],[273,1440,1440,"#000000"],[274,2240,960,"#86542a"],[275,1376,912,"#921b19"],[276,1376,912,"#821918"],[277,1376,912,"#660e15"],[278,1136,1136,"#96030d"],[279,1136,1136,"#ab0715"],[280,1136,1136,"#0644db"]]}</script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
