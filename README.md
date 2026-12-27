@@ -7,7 +7,8 @@
 <p align="center"><b>Rediscover what you've created.</b><br>A private gallery for AI-generated artwork that runs on your own PC.</p>
 
 <p align="center">
-  <a href="https://metzevandeus.github.io/iris-moirai/">Watch the film</a> (68 seconds, with sound) &nbsp;·&nbsp;
+  <a href="https://metzevandeus.github.io/iris-moirai/#/">Try it in the browser</a> &nbsp;·&nbsp;
+  <a href="https://metzevandeus.github.io/iris-moirai/#film">Watch the film</a> (68 seconds, with sound) &nbsp;·&nbsp;
   <a href="https://github.com/MetzeVanDeus/iris-moirai/releases/latest">Download for Windows</a>
 </p>
 
