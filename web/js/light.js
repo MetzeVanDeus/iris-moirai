@@ -353,7 +353,7 @@ export const isText = (e) => e?.tagName === 'INPUT' && e.type === 'text';
 
 /** What a pointer or a focused key is on, as a place for the body. Pictures get a frame around them; words are covered and turn black. */
 export function place(e) {
-  const t = e?.closest?.('button, summary, label.switch, input[type=range]');
+  const t = e?.closest?.('button, summary, label.switch, input[type=range], a[href]:not(.tile)');
   if (!t || t.disabled) return null;
   if (t.type === 'range') return { el: t, key: 'range', rect() { const r = t.getBoundingClientRect(), u = (t.value - t.min) / (t.max - t.min || 1); return r.width ? { s: 'block', x: r.left + u * (r.width - 10), y: r.top + r.height / 2 - 10, w: 10, h: 20 } : null; } };
   const art = t.querySelector('.mosaic') || t.querySelector('img');
@@ -363,6 +363,7 @@ export function place(e) {
 }
 
 export function begin() {
+  if (gl) return;
   document.body.prepend(under); document.body.append(over, defs); over.style.display = 'none';
   try {
     gl = under.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false }); ink = over.getContext('2d');

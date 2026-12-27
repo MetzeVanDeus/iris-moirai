@@ -37,3 +37,9 @@ The license below is the one each publisher states for the **weights**.
 
 - **Pictures:** made for this project with [FLUX.2 \[klein\] 4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) (Apache-2.0). They are AI-generated and are not photographs of real people or places.
 - **Music and sound:** synthesized for this project from code. No samples and no recordings.
+
+## The website's demonstration
+
+- **Text model:** `demo/say.bin` was trained for this project on the outputs of [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) (Apache-2.0). It contains none of its weights.
+- **Training phrases:** mostly cut from the prompts of [DiffusionDB](https://huggingface.co/datasets/poloclub/diffusiondb) (CC0). They are not distributed.
+- **Vectors and tags** of the pictures were computed with EmbeddingGemma 2 and UCE Gemma.

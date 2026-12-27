@@ -20,14 +20,7 @@ export function h(tag, props, ...kids) {
   return e;
 }
 
-export async function api(path, body, { method, signal } = {}) {
-  const r = await fetch('/api/' + path, body === undefined && !method ? { signal } : { method: method || 'POST', signal, headers: { 'X-IRIS': '1', 'Content-Type': 'application/json' }, body: JSON.stringify(body ?? {}) });
-  const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(data.error || 'IRIS could not do that.'), { status: r.status });
-  return data;
-}
-
-export const thumb = (id, size, v) => `/api/thumb/${id}/${size}${v ? `?v=${v}` : ''}`;
+export { api, thumb, file } from './source.js';
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 export const num = (n) => Number(n).toLocaleString('en-US');
 export const plural = (n, one, many = one + 's') => `${num(n)} ${n === 1 ? one : many}`;

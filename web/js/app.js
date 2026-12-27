@@ -6,6 +6,7 @@ import { Viewer, Compare } from './viewer.js';
 import { Bar } from './bar.js';
 import { inspector, ask } from './inspector.js';
 import * as pages from './pages.js';
+import { events as listen, own } from './source.js';
 
 const LO = 84, HI = 760;
 const client = Math.random().toString(36).slice(2);
@@ -315,7 +316,7 @@ async function showPage(s, back) {
 }
 async function drawPage() {
   const s = nav.state;
-  if (s.page === 'library') { if (!S) await refreshState(); return pages.library(page, S, prefs, pageOn); }
+  if (s.page === 'library') { if (!S) await refreshState(); return (own.library || pages.library)(page, S, prefs, pageOn); }
   if (s.page === 'welcome') return pages.welcome(page, pageOn);
   try { await { rediscover: () => pages.rediscover(page, s.seed, pageOn), collections: () => pages.collections(page, pageOn), tags: () => pages.tags(page, pageOn) }[s.page]?.(); } catch (e) { offline(e); }
 }
@@ -352,7 +353,7 @@ async function refreshState() {
 }
 function offline(e) { if (e instanceof TypeError) { document.body.classList.add('lost'); console.error(e); } else toast(e.message); }
 function events() {
-  const es = new EventSource('/api/events'); let first = true;
+  const es = listen(); let first = true;
   es.addEventListener('hello', () => { document.body.classList.remove('lost'); if (!first) { refreshState(); refreshSoon(); } first = false; });
   es.onerror = () => { if (!quitting) document.body.classList.add('lost'); };
   const st = async () => {
@@ -409,4 +410,5 @@ wall.density = prefs.density; apply();
 if (S && !S.libraries.length) history.replaceState(null, '', '#/welcome');
 else if (location.hash.startsWith('#/welcome')) history.replaceState(null, '', '#/');
 begin(); nav.start(); events();
-if (location.search.includes('test')) window.iris = { light, wall, viewer, compare, bar, nav, prefs, get result() { return result; }, get state() { return S; } };
+export const iris = { light, wall, viewer, compare, bar, nav, prefs, get result() { return result; }, get state() { return S; } };
+if (location.search.includes('test')) window.iris = iris;

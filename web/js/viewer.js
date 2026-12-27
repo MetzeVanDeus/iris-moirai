@@ -1,4 +1,4 @@
-import { h, thumb, clamp, Spring, still, api } from './util.js';
+import { h, thumb, file, clamp, Spring, still, api } from './util.js';
 import { light, three } from './light.js';
 import { Inside } from './inside.js';
 
@@ -166,7 +166,7 @@ export class Viewer {
   /** Originals held in memory: this one and its two neighbours, never more. */
   near2(id) {
     let im = this.cache.get(id);
-    if (!im) { im = new Image(); im.decoding = 'async'; im.src = `/api/file/${id}`; this.cache.set(id, im); }
+    if (!im) { im = new Image(); im.decoding = 'async'; im.src = file(id); this.cache.set(id, im); }
     return im;
   }
   #preload() {
@@ -328,7 +328,7 @@ export class Compare {
     for (const [p, id, l] of pair) {
       const m = this.on.meta(id), im = h('img', { src: thumb(id, 'm', m?.v), alt: '', draggable: false });
       p.replaceChildren(h('div.cmp', im), h('b', l));
-      const big = new Image(); big.src = `/api/file/${id}`; big.decode().then(() => { if (im.isConnected) im.src = big.src; }).catch(() => {});
+      const big = new Image(); big.src = file(id); big.decode().then(() => { if (im.isConnected) im.src = big.src; }).catch(() => {});
     }
     const key = `${this.ida}/${this.idb}`; this.key = key;
     const [x, y] = await Promise.all([api(`images/${this.ida}`), api(`images/${this.idb}`)]).catch(() => []);

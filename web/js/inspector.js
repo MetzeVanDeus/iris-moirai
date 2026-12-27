@@ -1,4 +1,5 @@
 import { light, three } from './light.js';
+import { graph } from './source.js';
 import { h, thumb, copy, date, bytes, num, api, toast, plural } from './util.js';
 
 const quote = (s) => /[\s:"]/.test(s) ? `"${s.replaceAll('"', '')}"` : s;
@@ -77,9 +78,9 @@ export function inspector(d, on) {
   fr('Library', h('button.link', { onclick: () => on.filter(`library:${quote(d.library.name)}`) }, d.library.name + (d.library.online ? '' : ' (not connected)')));
   if (d.source) fr('Read from', `${{ comfyui: 'ComfyUI', a1111: 'A1111-style text', novelai: 'NovelAI', invokeai: 'InvokeAI', fooocus: 'Fooocus', swarmui: 'SwarmUI' }[d.source] || d.source} metadata${m.branch && !/^only/.test(m.branch) ? `, branch ${m.branch}` : ''}${m.output ? `, output ${m.output}` : ''}`);
   out.push(sect('File', h('p.fname', d.name), h('dl', f), h('div.acts',
-    d.library.online && h('button', { onclick: () => api(`images/${d.id}/reveal`, {}).catch(e => toast(e.message)) }, 'Show in Explorer'),
+    d.library.online && d.path && h('button', { onclick: () => api(`images/${d.id}/reveal`, {}).catch(e => toast(e.message)) }, 'Show in Explorer'),
     d.path && h('button', { onclick: () => copy(d.path, 'Copied the path') }, 'Copy path'),
-    d.graph && h('button', { onclick: async () => copy(await (await fetch(`/api/images/${d.id}/graph`)).text(), 'Copied the ComfyUI graph') }, 'Copy ComfyUI graph'),
+    d.graph && h('button', { onclick: async () => copy(await graph(d.id), 'Copied the ComfyUI graph') }, 'Copy ComfyUI graph'),
     (d.prompt || d.seed) && h('button', { onclick: () => copy(settings(d), 'Copied all settings') }, 'Copy settings'))));
   return out;
 }

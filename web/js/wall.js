@@ -1,5 +1,5 @@
 import { masonry, curated, visible, neighbour } from './layout.js';
-import { h, thumb, clamp, SPRING, still, debounce, api } from './util.js';
+import { h, thumb, file, clamp, SPRING, still, debounce, api } from './util.js';
 import { light, reveal } from './light.js';
 
 const WITNESS = { words: 0, image: 1, prompt: 2 };          // three witnesses, three lights: what was written, what is there, what was meant
@@ -179,7 +179,7 @@ export class Wall {
     if (size === 'm' && this.l.w[i] * devicePixelRatio > 1150 && !this.on.low()) {   // a hero deserves its real pixels, once the eye rests on it
       setTimeout(() => {
         if (this.tiles.get(id) !== t || !this.inView().includes(id)) return;
-        const big = new Image(); big.src = `/api/file/${id}`;
+        const big = new Image(); big.src = file(id);
         big.decode().then(() => { if (this.tiles.get(id) === t) { big.className = 'on'; big.alt = ''; big.draggable = false; t.img?.after(big); } }).catch(() => {});
       }, 700);
     }

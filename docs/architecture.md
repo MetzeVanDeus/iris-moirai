@@ -23,6 +23,7 @@ data/  index.db (rebuildable) · annotations.db (yours) · cache/ (previews) · 
 | `web/js/inside.js` | the picture made of its relatives |
 | `web/js/layout.js` | wall geometry, pure functions |
 | `web/js/nav.js` | every place is a history entry; Back restores it |
+| `web/js/source.js` | where everything comes from. The [website](../site/README.md) puts another file in its place |
 
 ## Why it stands on Infinite Image Browsing
 

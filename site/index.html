@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" class="site">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>IRIS, a gallery for the AI pictures on your own computer</title>
+<meta name="description" content="IRIS finds your AI-generated pictures by what they show, what you wrote and how they were made. It runs on your own PC and changes none of your files. Try the real thing here, with %COUNT% pictures.">
+<link rel="canonical" href="%URL%">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IRIS × MOIRAI">
+<meta property="og:description" content="A gallery for the AI pictures on your own computer.">
+<meta property="og:image" content="%URL%social.jpg">
+<meta property="og:url" content="%URL%">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<link rel="preload" href="app/fonts/dmsans.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="app/style.css">
+<link rel="stylesheet" href="site.css">
+%PRELOAD%
+<script>if (location.hash.startsWith('#/')) document.documentElement.className = 'app'</script>
+</head>
+<body>
+<canvas id="descent" aria-hidden="true"></canvas>
+
+<div id="site">
+<a class="skip" href="%ZIP%">Download IRIS for Windows</a>
+<main>
+
+<section id="top" data-d="0" data-stay=".25" data-leg="1.5">
+  <div class="scene center">
+    <figure class="shot whole" data-w="0"><img src="demo/m/%EYE%.webp" alt="The iris of an eye, amber, green and blue. Seen closely, it is made of hundreds of small pictures." width="1024" height="1024" loading="lazy"></figure>
+    <div class="say">
+      <h1 data-l>IRIS</h1>
+      <p class="lede" data-l>A gallery for the AI pictures on your own computer.</p>
+      <p class="acts band" data-l><a href="%ZIP%">Download</a><a href="#/" data-enter>Open it here</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="lost" data-d="1" data-stay=".4" data-leg="1.15">
+  <div class="scene beside">
+    <figure class="shot" data-w="1"><img src="demo/m/%P1%.webp" alt="%A1%" loading="lazy"></figure>
+    <div class="say">
+      <h2 data-l>You make one you love. Then four hundred more.</h2>
+      <p data-l>IRIS is for people who generate pictures with ComfyUI, A1111, Forge and the like, and have more of them than they can remember. It opens your folders where they are, straight into the pictures, and changes nothing in them.</p>
+    </div>
+  </div>
+</section>
+
+<section id="remember" data-d="1.45" data-stay=".6" data-leg="1.2">
+  <div class="scene center">
+    <div class="say hole" data-hole>
+      <h2 data-l>You still remember something&nbsp;about&nbsp;it.</h2>
+      <form class="question band" role="search" data-l><input type="text" id="q" name="q" aria-label="Describe a picture" placeholder="Describe it" autocomplete="off" spellcheck="false" enterkeyhint="search"></form>
+      <p class="tries band" data-l><button type="button">a red umbrella</button><button type="button">something lonely by the sea</button><button type="button">cut out of paper</button><button type="button">rain at night</button></p>
+      <div class="found" role="group" aria-label="What was found" hidden></div>
+      <p class="aside" data-l><span id="heard" role="status">Three witnesses answer: <b class="r">your words</b>, <b class="g">the picture itself</b> and <b class="b">what its prompt meant</b>. Where they agree, the light is white.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="lights" data-d="2" data-stay=".7" data-leg="1.7">
+  <div class="scene under">
+    <figure class="shot" data-w="2"><img src="demo/m/%P2%.webp" alt="%A2%" loading="lazy"></figure>
+    <div class="say">
+      <h2 data-l>Three lights draw everything.</h2>
+      <p data-l><b class="b">Blue is coming.</b> It arrives first, and shows you where you are going.</p>
+      <p data-l><b class="g">Green is now.</b> It is exactly where your hand is.</p>
+      <p data-l><b class="r">Red is remembered.</b> It leaves last. Where all three agree, a picture has its own colours.</p>
+    </div>
+  </div>
+</section>
+
+<section id="film" data-d="3" data-stay=".6" data-leg="1.1">
+  <div class="scene film">
+    <figure class="shot" data-w="3"><img src="poster.webp" alt="A frame of the film: a wall of pictures in the dark." width="1920" height="1080" loading="lazy"></figure>
+    <div class="say reel band">
+      <h2 data-l class="small">The film</h2>
+      <button type="button" class="play" data-l>Play</button>
+      <label class="time" hidden><input type="range" min="0" max="68" step=".05" value="0" aria-label="Position in the film"></label>
+      <output hidden>0:00</output>
+      <button type="button" class="mute" hidden>Mute</button>
+      <button type="button" class="wide" hidden>Fullscreen</button>
+      <span class="len" data-l>68 seconds, with music</span>
+    </div>
+  </div>
+</section>
+
+<section id="iris" data-d="3.5" data-stay=".6" data-leg="1.25">
+  <div class="scene center">
+    <div class="say hole" data-hole>
+      <h2 data-l>This is not a recording.</h2>
+      <p data-l>These are %COUNT% pictures, and behind them is the real IRIS. Search them, go inside one, compare, keep. It all happens in your browser and nothing you do is sent anywhere.</p>
+      <p class="acts huge band" data-l><a href="#/" data-enter>Step inside</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="download" data-d="4" data-stay=".2" data-leg=".45">
+  <div class="scene center">
+    <figure class="shot whole" data-w="4"><img src="demo/m/%EYE%.webp" alt="The same eye again." width="1024" height="1024" loading="lazy"></figure>
+    <div class="say">
+      <h2 data-l>Now with yours.</h2>
+      <p class="acts huge band" data-l><a href="%ZIP%">Download for Windows</a></p>
+      <p data-l>Free and open source. No account, no cloud, no telemetry: your pictures are read where they are and stay there.</p>
+      <p class="acts band" data-l><a href="%REPO%/blob/main/docs/install.md">Installing</a><a href="%REPO%/blob/main/docs/privacy.md">Privacy</a><a href="%REPO%">Source</a><a href="%REPO%/blob/main/docs/moirai.md">The three lights</a></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="helm band" aria-label="IRIS">
+  <a class="brand" href="#top">IRIS</a><i class="home" aria-hidden="true"></i>
+  <span class="voice" aria-hidden="true"></span>
+  <a class="ch" href="#remember">Remember</a><a class="ch" href="#lights">Lights</a><a class="ch" href="#film">Film</a>
+  <button type="button" class="ch sound" aria-pressed="false">Sound</button>
+  <a href="#/" data-enter>Open IRIS</a><a class="get" href="%ZIP%">Download</a>
+</nav>
+</div>
+
+<div id="trail" class="trail" hidden></div>
+<main id="wall" class="wall" aria-label="Pictures"></main>
+<div id="empty" class="empty" hidden></div>
+<main id="page" class="page" hidden></main>
+<div id="picks" class="shotks" hidden></div>
+<noscript><style>#descent{display:none}</style></noscript>
+<script type="application/json" id="first">%FIRST%</script>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>
